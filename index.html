@@ -3,119 +3,276 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>三界修行界</title>
+    <title>三界修行界 · 修仙论坛</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+        html {
+            scroll-behavior: smooth;
+        }
         body {
-            background-color: #0f0f1b;
-            color: #d8cfa9;
+            background: #090914;
+            color: #e6dabc;
             font-family: "KaiTi", "SimSun", serif;
-            line-height: 1.8;
+            line-height: 1.85;
         }
-        .mask {
-            background: rgba(12,12,26,0.78);
+        .bg-mask {
+            background: radial-gradient(circle at center, rgba(25,22,48,0.6) 0, rgba(9,9,20,0.95) 100%);
             min-height: 100vh;
-            padding: 60px 20px;
+            padding: 70px 16px;
         }
-        .container {
-            max-width: 700px;
+        .main-wrap {
+            max-width: 960px;
             margin: 0 auto;
-            border: 1px solid #8a7b5c;
-            padding: 45px 35px;
-            border-radius: 4px;
-            background: rgba(18,18,36,0.65);
-            box-shadow: 0 0 25px rgba(138,123,92,0.2);
+            border: 1px solid #94825f;
+            padding: 50px 40px;
+            border-radius: 6px;
+            background: linear-gradient(160deg, rgba(22,20,42,0.75), rgba(14,12,30,0.85));
+            box-shadow: 0 0 35px rgba(148,130,95,0.18), inset 0 0 60px rgba(80,60,120,0.08);
         }
         h1 {
             text-align: center;
-            font-size: 34px;
-            letter-spacing: 6px;
-            color: #e6d7b0;
-            margin-bottom: 16px;
+            font-size: 38px;
+            letter-spacing: 8px;
+            color: #f2e4c8;
+            margin-bottom: 20px;
             font-weight: normal;
+            text-shadow: 0 0 10px rgba(242,228,200,0.25);
         }
-        .divider {
-            width: 160px;
+        .split-line {
+            width: 200px;
             height: 1px;
-            background: #8a7b5c;
-            margin: 22px auto;
+            background: linear-gradient(90deg, transparent, #94825f, transparent);
+            margin: 26px auto;
         }
-        .intro {
+        .page-desc {
             text-align: center;
-            font-size: 16px;
-            color: #c7bc9e;
-            margin-bottom: 35px;
+            font-size: 17px;
+            color: #d4c4a4;
+            margin-bottom: 45px;
         }
-        .nav-box {
+
+        /* 三宫六院 三界主宫格布局 */
+        .three-realm-layout {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 50px 0;
+        }
+        .realm-card {
+            border: 1px solid #877657;
+            border-radius: 8px;
+            padding: 40px 20px;
             text-align: center;
-            margin: 32px 0;
-        }
-        .nav-box a {
-            display: inline-block;
-            border: 1px solid #8a7b5c;
-            padding: 9px 22px;
-            margin: 8px 10px;
-            color: #e6d7b0;
             text-decoration: none;
+            color: #f2e4c8;
+            background: linear-gradient(145deg, rgba(36,32,60,0.55), rgba(20,18,38,0.65));
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .realm-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,240,210,0.08), transparent);
+            transition: left 0.6s;
+        }
+        .realm-card:hover {
+            border-color: #e6dabc;
+            box-shadow: 0 0 22px rgba(230,218,188,0.22);
+            transform: translateY(-6px);
+        }
+        .realm-card:hover::before {
+            left: 100%;
+        }
+        .realm-card h3 {
+            font-size: 26px;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+        .realm-card p {
+            font-size: 15px;
+            color: #c9b997;
+        }
+
+        /* 顶部通用导航栏 */
+        .top-nav {
+            text-align: center;
+            margin: 40px 0;
+        }
+        .top-nav a {
+            display: inline-block;
+            border: 1px solid #807052;
+            padding: 10px 24px;
+            margin: 9px 12px;
+            color: #e6dabc;
+            text-decoration: none;
+            font-size: 16px;
+            border-radius: 4px;
             transition: 0.3s;
         }
-        .nav-box a:hover {
-            background: rgba(138,123,92,0.22);
+        .top-nav a:hover {
+            background: rgba(148,130,95,0.2);
+            border-color: #d4c4a4;
         }
-        .section-title {
-            font-size: 22px;
-            margin: 36px 0 14px;
-            color: #e6d7b0;
-            letter-spacing: 2px;
+
+        /* 每个世界内子地点按钮组 */
+        .place-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin: 20px 0 36px;
+        }
+        .place-group a {
+            border: 1px solid #6d5f48;
+            padding: 7px 16px;
+            color: #e0d0b0;
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 3px;
+            transition: 0.25s;
+        }
+        .place-group a:hover {
+            background: rgba(120,104,76,0.22);
+            border-color: #b8a888;
+        }
+
+        .block-title {
+            font-size: 24px;
+            margin: 42px 0 16px;
+            color: #f2e4c8;
+            letter-spacing: 3px;
+            padding-left: 8px;
+            border-left: 3px solid #94825f;
         }
         p {
             font-size: 16px;
-            margin-bottom: 14px;
+            margin-bottom: 15px;
+            color: #e0d0b0;
         }
-        .footer-note {
-            margin-top: 50px;
+        .footer-tips {
+            margin-top: 65px;
             text-align: center;
             font-size: 14px;
-            color: #a0947a;
+            color: #9c8e72;
+        }
+
+        /* 手机自动适配，三宫变单列 */
+        @media (max-width:768px) {
+            .three-realm-layout {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 30px;
+            }
         }
     </style>
 </head>
 <body>
-<div class="mask">
-    <div class="container">
+<div class="bg-mask">
+    <div class="main-wrap">
         <h1>三界修行界</h1>
-        <div class="divider"></div>
-        <p class="intro">
-            天地分三界，凡俗觅仙途。<br>
-            入此境者，当守三界法则，静心修行。
+        <div class="split-line"></div>
+        <p class="page-desc">
+            天地分三界，凡俗觅仙途。入此境者，守本心，静修行，共筑线上修仙论坛。
         </p>
 
-        <div class="nav-box">
-            <a href="#rule">三界法则</a>
-            <a href="#world">世界观</a>
-            <a href="#guide">新人入界指引</a>
-            <a href="#community">道友栖居地</a>
+        <!-- 三宫核心界面：仙界 / 人间 / 魔界 -->
+        <div class="three-realm-layout">
+            <a href="#fairy-realm" class="realm-card">
+                <h3>仙界</h3>
+                <p>宗门、天庭、洞天秘境，修士归处</p>
+            </a>
+            <a href="#human-realm" class="realm-card">
+                <h3>人间</h3>
+                <p>凡人居所、江湖茶馆、仙魔交汇之地</p>
+            </a>
+            <a href="#demon-realm" class="realm-card">
+                <h3>魔界</h3>
+                <p>心绪归处、自省试炼、魔道坊市</p>
+            </a>
         </div>
 
-        <h2 class="section-title">三界法则</h2>
-        <p>一、凡入此界，心怀良善，不得恶意攻讦、引动纷争。</p>
-        <p>二、修行贵在自律，以现实自身精进为本，虚实不可颠倒。</p>
-        <p>三、魔界可诉万般心绪，不可肆意散播极端恶言。</p>
+        <!-- 通用导航 -->
+        <div class="top-nav">
+            <a href="#rule">三界法则</a>
+            <a href="#world-view">世界观</a>
+            <a href="#new-guide">新人入界指引</a>
+            <a href="#friend-hub">道友栖居地</a>
+        </div>
 
-        <h2 class="section-title">世界观简述</h2>
-        <p>人间为起点，众生皆是凡人；勤勉修行可踏足仙界。</p>
-        <p>执念缠身、长久怠惰者易堕入魔界，尚有悔过自新之路。</p>
+        <!-- 基础板块 -->
+        <div id="rule">
+            <h2 class="block-title">三界法则</h2>
+            <p>一、凡入此界，心怀良善，不得恶意攻讦、引动纷争。</p>
+            <p>二、修行贵在自律，以现实自身精进为本，虚实不可颠倒。</p>
+            <p>三、魔界可诉万般心绪，不可肆意散播极端恶言。</p>
+        </div>
 
-        <h2 class="section-title">新人须知</h2>
-        <p>初入三界为凡人，登记心境，便可开启修行之路。</p>
-        <p>灵石依靠日常自律打卡获取，用以兑换机缘、参与坊市交流。</p>
+        <div id="world-view">
+            <h2 class="block-title">世界观简述</h2>
+            <p>人间为起点，众生皆是凡人；勤勉修行可踏足仙界。</p>
+            <p>执念缠身、长久怠惰者易堕入魔界，只要自省悔过，永远留有回头之路。</p>
+        </div>
 
-        <div class="footer-note">
-            道友交流入口：LOFTER圈子
+        <div id="new-guide">
+            <h2 class="block-title">新人入界指引</h2>
+            <p>初入三界皆为凡人，完成心境登记、立誓守规即可开启修行之路。</p>
+            <p>灵石依靠日常自律打卡获取，用以兑换机缘、参与坊市交流。</p>
+        </div>
+
+        <div id="friend-hub">
+            <h2 class="block-title">道友栖居地</h2>
+            <p>全三界修士闲谈、交流功法、分享日常、组队历练的公共论坛区域。</p>
+        </div>
+
+        <!-- 仙界分区（子地点论坛板块） -->
+        <div id="fairy-realm">
+            <h2 class="block-title">仙界 · 各大论坛分区</h2>
+            <p>灵根觉醒、通过修行考验的修士方可登临仙界，各类仙门场所一览：</p>
+            <div class="place-group">
+                <a href="#sect-area">各大宗门论坛</a>
+                <a href="#heaven-hall">天庭议事堂</a>
+                <a href="#loose-cult">散修联盟</a>
+                <a href="#fairy-market">仙界坊市</a>
+                <a href="#blessing-cave">洞天福地</a>
+                <a href="#trial-secret">历练秘境</a>
+            </div>
+        </div>
+
+        <!-- 人间分区 -->
+        <div id="human-realm">
+            <h2 class="block-title">人间 · 凡俗修仙论坛</h2>
+            <p>所有修士初始出生地，仙凡混居，江湖气息浓厚：</p>
+            <div class="place-group">
+                <a href="#inn-for-cult">修仙客栈</a>
+                <a href="#sky-guard">天庭护卫馆</a>
+                <a href="#cult-clan">修仙世家</a>
+                <a href="#story-teahouse">江湖茶馆</a>
+                <a href="#meet-hall">仙魔大会堂</a>
+            </div>
+        </div>
+
+        <!-- 魔界分区 -->
+        <div id="demon-realm">
+            <h2 class="block-title">魔界 · 心绪自省板块</h2>
+            <p>容纳负面情绪、允许倾诉反思，并非纯粹恶地，重在悔过自新：</p>
+            <div class="place-group">
+                <a href="#devil-cave">万魔窟（吐槽倾诉）</a>
+                <a href="#demon-trial">魔道自省试炼</a>
+                <a href="#magic-bank">魔界灵石钱庄</a>
+            </div>
+        </div>
+
+        <div class="footer-tips">
+            道友交流外部入口：LOFTER圈子 | 三界修行修仙论坛
         </div>
     </div>
 </div>
