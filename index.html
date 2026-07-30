@@ -1,280 +1,128 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>三界修行界 · 修仙论坛</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            background: #090914;
-            color: #e6dabc;
-            font-family: "KaiTi", "SimSun", serif;
-            line-height: 1.85;
-        }
-        .bg-mask {
-            background: radial-gradient(circle at center, rgba(25,22,48,0.6) 0, rgba(9,9,20,0.95) 100%);
-            min-height: 100vh;
-            padding: 70px 16px;
-        }
-        .main-wrap {
-            max-width: 960px;
-            margin: 0 auto;
-            border: 1px solid #94825f;
-            padding: 50px 40px;
-            border-radius: 6px;
-            background: linear-gradient(160deg, rgba(22,20,42,0.75), rgba(14,12,30,0.85));
-            box-shadow: 0 0 35px rgba(148,130,95,0.18), inset 0 0 60px rgba(80,60,120,0.08);
-        }
-        h1 {
-            text-align: center;
-            font-size: 38px;
-            letter-spacing: 8px;
-            color: #f2e4c8;
-            margin-bottom: 20px;
-            font-weight: normal;
-            text-shadow: 0 0 10px rgba(242,228,200,0.25);
-        }
-        .split-line {
-            width: 200px;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #94825f, transparent);
-            margin: 26px auto;
-        }
-        .page-desc {
-            text-align: center;
-            font-size: 17px;
-            color: #d4c4a4;
-            margin-bottom: 45px;
-        }
-
-        /* 三宫六院 三界主宫格布局 */
-        .three-realm-layout {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            margin: 50px 0;
-        }
-        .realm-card {
-            border: 1px solid #877657;
-            border-radius: 8px;
-            padding: 40px 20px;
-            text-align: center;
-            text-decoration: none;
-            color: #f2e4c8;
-            background: linear-gradient(145deg, rgba(36,32,60,0.55), rgba(20,18,38,0.65));
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        .realm-card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,240,210,0.08), transparent);
-            transition: left 0.6s;
-        }
-        .realm-card:hover {
-            border-color: #e6dabc;
-            box-shadow: 0 0 22px rgba(230,218,188,0.22);
-            transform: translateY(-6px);
-        }
-        .realm-card:hover::before {
-            left: 100%;
-        }
-        .realm-card h3 {
-            font-size: 26px;
-            letter-spacing: 4px;
-            margin-bottom: 12px;
-        }
-        .realm-card p {
-            font-size: 15px;
-            color: #c9b997;
-        }
-
-        /* 顶部通用导航栏 */
-        .top-nav {
-            text-align: center;
-            margin: 40px 0;
-        }
-        .top-nav a {
-            display: inline-block;
-            border: 1px solid #807052;
-            padding: 10px 24px;
-            margin: 9px 12px;
-            color: #e6dabc;
-            text-decoration: none;
-            font-size: 16px;
-            border-radius: 4px;
-            transition: 0.3s;
-        }
-        .top-nav a:hover {
-            background: rgba(148,130,95,0.2);
-            border-color: #d4c4a4;
-        }
-
-        /* 每个世界内子地点按钮组 */
-        .place-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            margin: 20px 0 36px;
-        }
-        .place-group a {
-            border: 1px solid #6d5f48;
-            padding: 7px 16px;
-            color: #e0d0b0;
-            text-decoration: none;
-            font-size: 14px;
-            border-radius: 3px;
-            transition: 0.25s;
-        }
-        .place-group a:hover {
-            background: rgba(120,104,76,0.22);
-            border-color: #b8a888;
-        }
-
-        .block-title {
-            font-size: 24px;
-            margin: 42px 0 16px;
-            color: #f2e4c8;
-            letter-spacing: 3px;
-            padding-left: 8px;
-            border-left: 3px solid #94825f;
-        }
-        p {
-            font-size: 16px;
-            margin-bottom: 15px;
-            color: #e0d0b0;
-        }
-        .footer-tips {
-            margin-top: 65px;
-            text-align: center;
-            font-size: 14px;
-            color: #9c8e72;
-        }
-
-        /* 手机自动适配，三宫变单列 */
-        @media (max-width:768px) {
-            .three-realm-layout {
-                grid-template-columns: 1fr;
-            }
-            h1 {
-                font-size: 30px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三界·人间</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:KaiTi,STKaiti,SimSun,serif;}
+body{background:#1e1a14;color:#d8cfa9;min-height:100vh;padding-bottom:80px;}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;background:rgba(0,0,0,0.25);border-bottom:1px solid rgba(216,207,169,0.18);position:sticky;top:0;z-index:99;}
+.nav-left{font-size:19px;}
+.nav-mid a{color:#d8cfa9;text-decoration:none;margin:0 10px;font-size:16px;}
+.nav-right{font-size:16px;}
+.container{max-width:1000px;margin:30px auto;padding:0 22px;}
+.quote{text-align:center;font-size:18px;margin:32px 0;opacity:0.85;}
+.card-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-bottom:40px;}
+.card{background:rgba(255,255,255,0.06);border:1px solid rgba(216,207,169,0.12);border-radius:12px;padding:22px;cursor:pointer;transition:0.3s;}
+.card:hover{background:rgba(255,255,255,0.11);}
+.card h3{margin-bottom:8px;font-size:18px;}
+.card p{opacity:0.75;font-size:15px;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:40px;}
+.notice-block{background:rgba(255,255,255,0.05);border:1px solid rgba(216,207,169,0.12);border-radius:12px;padding:20px;}
+.notice-block h3{margin-bottom:14px;font-size:17px;}
+.notice-item{padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:15px;}
+.notice-item:last-child{border:none;}
+footer{position:fixed;bottom:0;width:100%;text-align:center;padding:16px;background:rgba(0,0,0,0.22);border-top:1px solid rgba(216,207,169,0.14);font-size:15px;}
+.float-timer{position:fixed;bottom:75px;right:24px;background:rgba(0,0,0,0.55);padding:10px 14px;border-radius:8px;font-size:15px;}
+. fate-btn{margin-left:10px;padding:6px 10px;border-radius:6px;border:1px solid #d8cfa9;background:transparent;color:#d8cfa9;cursor:pointer;display:none;}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.75);display:none;align-items:center;justify-content:center;z-index:1000;}
+.modal-box{background:#1e1a14;border:1px solid #d8cfa9;border-radius:10px;padding:26px;text-align:center;max-width:340px;}
+.modal-box p{margin-bottom:20px;font-size:16px;line-height:1.6;}
+.modal-box button{margin:0 8px;padding:7px 14px;background:transparent;border:1px solid #d8cfa9;color:#d8cfa9;border-radius:6px;cursor:pointer;}
+</style>
 </head>
 <body>
-<div class="bg-mask">
-    <div class="main-wrap">
-        <h1>三界修行界</h1>
-        <div class="split-line"></div>
-        <p class="page-desc">
-            天地分三界，凡俗觅仙途。入此境者，守本心，静修行，共筑线上修仙论坛。
-        </p>
-
-        <!-- 三宫核心界面：仙界 / 人间 / 魔界 -->
-        <div class="three-realm-layout">
-            <a href="#fairy-realm" class="realm-card">
-                <h3>仙界</h3>
-                <p>宗门、天庭、洞天秘境，修士归处</p>
-            </a>
-            <a href="#human-realm" class="realm-card">
-                <h3>人间</h3>
-                <p>凡人居所、江湖茶馆、仙魔交汇之地</p>
-            </a>
-            <a href="#demon-realm" class="realm-card">
-                <h3>魔界</h3>
-                <p>心绪归处、自省试炼、魔道坊市</p>
-            </a>
-        </div>
-
-        <!-- 通用导航 -->
-        <div class="top-nav">
-            <a href="#rule">三界法则</a>
-            <a href="#world-view">世界观</a>
-            <a href="#new-guide">新人入界指引</a>
-            <a href="#friend-hub">道友栖居地</a>
-        </div>
-
-        <!-- 基础板块 -->
-        <div id="rule">
-            <h2 class="block-title">三界法则</h2>
-            <p>一、凡入此界，心怀良善，不得恶意攻讦、引动纷争。</p>
-            <p>二、修行贵在自律，以现实自身精进为本，虚实不可颠倒。</p>
-            <p>三、魔界可诉万般心绪，不可肆意散播极端恶言。</p>
-        </div>
-
-        <div id="world-view">
-            <h2 class="block-title">世界观简述</h2>
-            <p>人间为起点，众生皆是凡人；勤勉修行可踏足仙界。</p>
-            <p>执念缠身、长久怠惰者易堕入魔界，只要自省悔过，永远留有回头之路。</p>
-        </div>
-
-        <div id="new-guide">
-            <h2 class="block-title">新人入界指引</h2>
-            <p>初入三界皆为凡人，完成心境登记、立誓守规即可开启修行之路。</p>
-            <p>灵石依靠日常自律打卡获取，用以兑换机缘、参与坊市交流。</p>
-        </div>
-
-        <div id="friend-hub">
-            <h2 class="block-title">道友栖居地</h2>
-            <p>全三界修士闲谈、交流功法、分享日常、组队历练的公共论坛区域。</p>
-        </div>
-
-        <!-- 仙界分区（子地点论坛板块） -->
-        <div id="fairy-realm">
-            <h2 class="block-title">仙界 · 各大论坛分区</h2>
-            <p>灵根觉醒、通过修行考验的修士方可登临仙界，各类仙门场所一览：</p>
-            <div class="place-group">
-                <a href="#sect-area">各大宗门论坛</a>
-                <a href="#heaven-hall">天庭议事堂</a>
-                <a href="#loose-cult">散修联盟</a>
-                <a href="#fairy-market">仙界坊市</a>
-                <a href="#blessing-cave">洞天福地</a>
-                <a href="#trial-secret">历练秘境</a>
-            </div>
-        </div>
-
-        <!-- 人间分区 -->
-        <div id="human-realm">
-            <h2 class="block-title">人间 · 凡俗修仙论坛</h2>
-            <p>所有修士初始出生地，仙凡混居，江湖气息浓厚：</p>
-            <div class="place-group">
-                <a href="#inn-for-cult">修仙客栈</a>
-                <a href="#sky-guard">天庭护卫馆</a>
-                <a href="#cult-clan">修仙世家</a>
-                <a href="#story-teahouse">江湖茶馆</a>
-                <a href="#meet-hall">仙魔大会堂</a>
-            </div>
-        </div>
-
-        <!-- 魔界分区 -->
-        <div id="demon-realm">
-            <h2 class="block-title">魔界 · 心绪自省板块</h2>
-            <p>容纳负面情绪、允许倾诉反思，并非纯粹恶地，重在悔过自新：</p>
-            <div class="place-group">
-                <a href="#devil-cave">万魔窟（吐槽倾诉）</a>
-                <a href="#demon-trial">魔道自省试炼</a>
-                <a href="#magic-bank">魔界灵石钱庄</a>
-            </div>
-        </div>
-
-        <div class="footer-tips">
-            道友交流外部入口：LOFTER圈子 | 三界修行修仙论坛
-        </div>
-    </div>
+<nav>
+<div class="nav-left">☯ 三界 · 人间</div>
+<div class="nav-mid">
+<a href="index.html">🌍 人间</a>
+<a href="xianjie.html">☀ 仙界</a>
+<a href="mojie.html">🌑 魔界</a>
 </div>
+<div class="nav-right">🧘 道友 · 凡人游历中</div>
+</nav>
+<div class="container">
+<div class="quote" id="quote">—— 凡尘烟火处，最见道心 ——</div>
+<div class="card-wrap">
+<div class="card" onclick="location.href='kezhan.html'">
+<h3>🏨 特殊客栈</h3>
+<p>修仙者下榻处 · 凡仙有别，入内请自重</p>
+</div>
+<div class="card" onclick="location.href='chaguan.html'">
+<h3>🍵 茶馆</h3>
+<p>江湖八卦之地 · 一壶茶，换一个故事</p>
+</div>
+<div class="card" onclick="location.href='dahuitang.html'">
+<h3>⚔️ 仙魔大会堂</h3>
+<p>正邪论道处 · 仙魔在此和解论辩</p>
+</div>
+</div>
+<div class="two-col">
+<div class="notice-block">
+<h3>☀ 仙界公开</h3>
+<div class="notice-item">昆仑虚广收门徒（招生）</div>
+<div class="notice-item">诛邪令：悬赏魔修·张三</div>
+<div class="notice-item">天庭通告：三界法会延期</div>
+</div>
+<div class="notice-block">
+<h3>🌑 魔界公开</h3>
+<div class="notice-item">万魔窟 · 忏悔帖（禁辱骂）</div>
+<div class="notice-item">通告：魔道试炼开启</div>
+<div class="notice-item">魔界银行 · 灵石利率调整</div>
+</div>
+</div>
+</div>
+<footer>凡尘烟火处 · 三界共此间</footer>
+<div class="float-timer">
+⌛ 游历 <span id="timeText">00:00</span>
+<button class="fate-btn" id="fateBtn">✨ 一桩机缘待你领取</button>
+</div>
+<div class="modal" id="modal">
+<div class="modal-box">
+<p>道友在此游历已久，可愿入我三界，寻一归处？</p>
+<div>
+<button onclick="modalConfirm()">确定</button>
+<button onclick="modalCancel()">取消</button>
+</div>
+</div>
+</div>
+<script>
+// 随机偈语
+const quotes = [
+"—— 凡尘烟火处，最见道心 ——",
+"—— 一饮一啄，皆有定数 ——",
+"—— 修行不在深山，在方寸之间 ——",
+"—— 人间值得，三界同归 ——"
+];
+document.getElementById("quote").innerText = quotes[Math.floor(Math.random()*quotes.length)];
+
+// 计时浮标
+let seconds = 0;
+const timeText = document.getElementById("timeText");
+const fateBtn = document.getElementById("fateBtn");
+const modal = document.getElementById("modal");
+let modalCanShow = true;
+
+setInterval(()=>{
+seconds++;
+let m = String(Math.floor(seconds/60)).padStart(2,'0');
+let s = String(seconds%60).padStart(2,'0');
+timeText.innerText = `${m}:${s}`;
+if(seconds >= 60) fateBtn.style.display = "inline-block";
+},1000);
+
+fateBtn.onclick = ()=> modal.style.display="flex";
+function modalConfirm(){
+modal.style.display="none";
+alert("注册功能开发中，请期待后续版本");
+}
+function modalCancel(){
+modal.style.display="none";
+modalCanShow=false;
+setTimeout(()=>{modalCanShow=true;},180000);
+}
+window.onclick = e=>{if(e.target===modal&&modalCanShow) modal.style.display="none";}
+</script>
 </body>
 </html>
