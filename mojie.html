@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>魔界 · 三界</title>
 <style>
+@media (max-width:768px){
+    .left-sidebar{width:100px;left:12px;}
+    .main-content{left:124px;right:140px;}
+    .right-place-bar{width:130px;right:12px;}
+    .sub-place-grid{grid-template-columns:repeat(2,1fr);}
+    .top-center .search-box{width:220px;}
+}
+@media (max-width:480px){
+    .left-sidebar{position:relative;width:100%;top:0;left:0;height:auto;margin-bottom:12px;}
+    .right-place-bar{position:relative;width:100%;right:0;height:auto;margin-top:12px;}
+    .main-content{position:relative;left:0;right:0;top:0;bottom:auto;}
+    body{overflow:auto;height:auto;}
+}
 *{margin:0;padding:0;box-sizing:border-box;font-family:KaiTi,STKaiti,SimSun,serif;}
 body{background:#1a1418;color:#d4b8c8;min-height:100vh;padding-bottom:110px;}
 nav{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;background:rgba(0,0,0,0.25);border-bottom:1px solid rgba(212,184,200,0.18);position:sticky;top:0;z-index:99;}

@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>仙魔大会堂 · 人间版块</title>
 <style>
+@media (max-width:768px){
+    .left-sidebar{width:100px;left:12px;}
+    .main-content{left:124px;right:140px;}
+    .right-place-bar{width:130px;right:12px;}
+    .sub-place-grid{grid-template-columns:repeat(2,1fr);}
+    .top-center .search-box{width:220px;}
+}
+@media (max-width:480px){
+    .left-sidebar{position:relative;width:100%;top:0;left:0;height:auto;margin-bottom:12px;}
+    .right-place-bar{position:relative;width:100%;right:0;height:auto;margin-top:12px;}
+    .main-content{position:relative;left:0;right:0;top:0;bottom:auto;}
+    body{overflow:auto;height:auto;}
+}
 *{margin:0;padding:0;box-sizing:border-box;font-family:"楷体",KaiTi,STKaiti,SimSun,serif;}
 body{width:100vw;height:100vh;overflow:hidden;color:#6b4f3a;position:relative;
 background:linear-gradient(135deg,#fbf6e9 0%,#f5efe3 45%,#ebe3d5 100%);}
