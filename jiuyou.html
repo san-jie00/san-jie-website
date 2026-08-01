@@ -5,18 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>九幽深渊</title>
 <style>
+/* 三段自适应布局 1200/768/480 */
+@media (max-width:1200px){
+    .main-content{right:160px;}
+}
 @media (max-width:768px){
     .left-sidebar{width:100px;left:12px;}
-    .main-content{left:124px;right:140px;}
+    .main-content{left:124px;right:130px;}
     .right-place-bar{width:130px;right:12px;}
-    .sub-place-grid{grid-template-columns:repeat(2,1fr);}
     .top-center .search-box{width:220px;}
 }
 @media (max-width:480px){
-    .left-sidebar{position:relative;width:100%;top:0;left:0;height:auto;margin-bottom:12px;}
+    .left-sidebar{position:relative;width:100%;left:0;top:auto;height:auto;margin-bottom:12px;}
     .right-place-bar{position:relative;width:100%;right:0;height:auto;margin-top:12px;}
-    .main-content{position:relative;left:0;right:0;top:0;bottom:auto;}
+    .main-content{position:relative;left:0;right:0;top:auto;bottom:auto;padding:16px;}
     body{overflow:auto;height:auto;}
+    .top-bar{flex-wrap:wrap;gap:10px;padding:12px;}
+    .top-center{order:3;width:100%;margin-top:8px;}
+    .search-box{width:100% !important;}
 }
 *{margin:0;padding:0;box-sizing:border-box;font-family:"楷体",KaiTi,STKaiti,SimSun,serif;}
 body{width:100vw;height:100vh;overflow:hidden;color:#6b4f3a;position:relative;
@@ -28,7 +34,7 @@ background:linear-gradient(135deg,#fbf6e9 0%,#f5efe3 45%,#ebe3d5 100%);}
 .avatar-circle{width:48px;height:48px;border-radius:50%;border:1px solid #d4b886;background:rgba(255,255,255,0.6);display:flex;align-items:center;justify-content:center;font-size:20px;color:#8b6f47;}
 .user-info .name{font-size:18px;font-weight:bold;color:#5c4b3e;}
 .user-info .meta{font-size:13px;color:#8b7355;}
-.top-center .search-box{width:460px;height:42px;border:1px solid #d4b886;border-radius:21px;background:rgba(255,255,255,0.72);display:flex;align-items:center;padding:0 18px;}
+.top-center .search-box{width:460px;height:42px;border:1px solid #d4b886;border-radius:21px;background:rgba(255,255,0.72);display:flex;align-items:center;padding:0 18px;}
 .search-box input{border:none;background:transparent;outline:none;width:100%;font-size:15px;color:#6b4f3a;}
 .search-box input::placeholder{color:#b89f7a;}
 .top-right{display:flex;gap:24px;font-size:14px;color:#8b7355;}
@@ -55,16 +61,33 @@ background:linear-gradient(135deg,#fbf6e9 0%,#f5efe3 45%,#ebe3d5 100%);}
 .right-place-bar{position:absolute;right:24px;top:96px;width:160px;bottom:24px;z-index:3;border:1px solid rgba(212,184,134,0.45);border-radius:12px;background:rgba(255,255,255,0.78);padding:18px 14px;overflow-y:auto;}
 .place-title{text-align:center;font-size:18px;margin-bottom:16px;color:#5c4b3e;}
 .place-grid-bar{display:grid;grid-template-columns:1fr;gap:12px;}
-.place-btn{width:100%;height:46px;border:1px solid #d4b886;border-radius:10px;background:rgba(255,255,255,0.72);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:0.2s;}
+.place-btn{width:100%;height:46px;border:1px solid #d4b886;border-radius:10px;background:rgba(255,255,0.72);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:0.2s;}
 .place-btn:hover{background:rgba(212,184,134,0.22);box-shadow:0 0 8px rgba(212,184,134,0.35);}
 .main-content::-webkit-scrollbar,.right-place-bar::-webkit-scrollbar{width:6px;}
 .main-content::-webkit-scrollbar-thumb,.right-place-bar::-webkit-scrollbar-thumb{background:rgba(212,184,134,0.45);border-radius:3px;}
-.search-box input:-webkit-autofill,
-.search-box input:-webkit-autofill:hover,
-.search-box input:-webkit-autofill:focus {
-  transition: background-color 9999s ease 0s;
-  -webkit-text-fill-color: #6b4f3a;
+/* 全局终极去黄，覆盖所有会被浏览器自动上色元素，底色强制纯白无黄调 */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+div:-webkit-autofill,
+div:-webkit-autofill:hover,
+div:-webkit-autofill:focus,
+a:-webkit-autofill,
+a:-webkit-autofill:hover,
+a:-webkit-autofill:focus,
+.place-btn:-webkit-autofill,
+.place-btn:-webkit-autofill:hover,
+.menu-item:-webkit-autofill,
+.post-item:-webkit-autofill,
+.notice-box:-webkit-autofill{
+    -webkit-box-shadow: 0 0 0 9999px #ffffff inset !important;
+    box-shadow: 0 0 0 9999px #ffffff inset !important;
+    -webkit-text-fill-color: #6b4f3a !important;
+    caret-color: #6b4f3a !important;
+    transition: all 0s !important;
 }
+/* 全局清除链接默认蓝色下划线 */
 a {
   color: inherit;
   text-decoration: none;
@@ -93,57 +116,53 @@ a:link, a:visited, a:active, a:hover {
         <span>当前地界：九幽深渊</span>
     </div>
 </div>
-
 <div class="left-sidebar">
     <div class="sidebar-avatar">魔</div>
     <div class="sidebar-menu">
         <a href="index.html"><div class="menu-item">论坛首页</div></a>
-        <a href="renjian.html"><div class="menu-item">人间俗世</div></a>
+        <a href="index.html"><div class="menu-item">人间俗世</div></a>
         <a href="xianjie.html"><div class="menu-item">九天仙界</div></a>
         <a href="mojie.html"><div class="menu-item active">幽渊魔界</div></a>
         <div class="menu-item">个人洞府</div>
         <div class="menu-item">发布帖子</div>
     </div>
 </div>
-
 <div class="main-content">
     <div class="back-btn">
         <a href="mojie.html">← 返回魔界总坛</a>
     </div>
-
     <h2 class="main-title">九幽深渊</h2>
-    <p class="sub-desc">魔界根源之地，阴气汇聚，心魔肆意滋生，无数魔修在此闭关悟道</p>
-
+    <p class="sub-desc">魔界根源之地，阴气汇聚，无数魔修在此闭关悟道</p>
     <div class="notice-box">
         <h4>此地规矩</h4>
         <div class="notice-item">1. 深渊之内心魔极重，切勿长久驻足浏览修行帖子；</div>
-        <div class="notice-item">2. 可分享压制心魔、深渊闭关心得体会；</div>
+        <div class="notice-item">2. 可分享压制心魔、深渊闭关心得；</div>
     </div>
-
     <div class="forum-list">
         <details class="post-item" open>
             <summary>深渊静心闭关一月心得</summary>
             <div class="post-full">
-                身处九幽深渊最下层，日夜受执念侵扰，摸索出一套闭目静心之法，可大幅降低心魔侵蚀速度，适合常驻深渊修炼之人借鉴。
+                身处九幽深渊最下层，摸索静心法门降低心魔侵蚀，适合长期在此修炼魔修参考。
             </div>
         </details>
         <details class="post-item">
-            <summary>深渊各处层次阴气浓度差异详解</summary>
+            <summary>深渊各层阴气浓度详解</summary>
             <div class="post-full">
-                从上至下分为五层，越深魔气越纯粹，但心魔反噬越强，不同修为魔修适合停留的层级各不相同。
+                深渊分五层，越深魔气纯粹但心魔越强，适配不同修为魔修停留区域。
             </div>
         </details>
     </div>
 </div>
-
 <div class="right-place-bar">
     <h3 class="place-title">三界快捷直达</h3>
     <div class="place-grid-bar">
-        <a href="mojie.html"><div class="place-btn">返回魔界总坛</div></a>
-        <a href="renjian.html"><div class="place-btn">人间板块</div></a>
-        <a href="xianjie.html"><div class="place-btn">仙界板块</div></a>
+        <div class="place-btn"><a href="kezhan.html">🏨芥子客栈</a></div>
+        <div class="place-btn"><a href="chaguan.html">🍵浮生茶馆</a></div>
+        <div class="place-btn"><a href="dahuitang.html">⚔️仙魔大会堂</a></div>
+        <div class="place-btn"><a href="xianjie.html">🗻仙界总坛</a></div>
+        <div class="place-btn"><a href="index.html">🌍人间首页</a></div>
+        <div class="place-btn"><a href="mojie.html">🎃魔界总坛</a></div>
     </div>
 </div>
-
 </body>
 </html>

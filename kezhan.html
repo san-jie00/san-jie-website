@@ -5,18 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>芥子客栈 · 人间版块</title>
 <style>
+/* 三段完整自适应布局 1200/768/480三屏幕适配 */
+@media (max-width:1200px){
+    .main-content{right:160px;}
+    .sub-place-grid{grid-template-columns:repeat(2,1fr);}
+}
 @media (max-width:768px){
     .left-sidebar{width:100px;left:12px;}
-    .main-content{left:124px;right:140px;}
+    .main-content{left:124px;right:130px;}
     .right-place-bar{width:130px;right:12px;}
     .sub-place-grid{grid-template-columns:repeat(2,1fr);}
     .top-center .search-box{width:220px;}
 }
 @media (max-width:480px){
-    .left-sidebar{position:relative;width:100%;top:0;left:0;height:auto;margin-bottom:12px;}
+    .left-sidebar{position:relative;width:100%;left:0;top:auto;height:auto;margin-bottom:12px;}
     .right-place-bar{position:relative;width:100%;right:0;height:auto;margin-top:12px;}
-    .main-content{position:relative;left:0;right:0;top:0;bottom:auto;}
+    .main-content{position:relative;left:0;right:0;top:auto;bottom:auto;padding:16px;}
     body{overflow:auto;height:auto;}
+    .top-bar{flex-wrap:wrap;gap:10px;padding:12px;}
+    .top-center{order:3;width:100%;margin-top:8px;}
+    .search-box{width:100% !important;}
 }
 *{margin:0;padding:0;box-sizing:border-box;font-family:"楷体",KaiTi,STKaiti,SimSun,serif;}
 body{width:100vw;height:100vh;overflow:hidden;color:#6b4f3a;position:relative;
@@ -28,14 +36,14 @@ background:linear-gradient(135deg,#fbf6e9 0%,#f5efe3 45%,#ebe3d5 100%);}
 .avatar-circle{width:48px;height:48px;border-radius:50%;border:1px solid #d4b886;background:rgba(255,255,255,0.6);display:flex;align-items:center;justify-content:center;font-size:20px;color:#8b6f47;}
 .user-info .name{font-size:18px;font-weight:bold;color:#5c4b3e;}
 .user-info .meta{font-size:13px;color:#8b7355;}
-.top-center .search-box{width:460px;height:42px;border:1px solid #d4b886;border-radius:21px;background:rgba(255,255,0.72);display:flex;align-items:center;padding:0 18px;}
+.top-center .search-box{width:460px;height:42px;border:1px solid #d4b886;border-radius:21px;background:rgba(255,255,255,0.72);display:flex;align-items:center;padding:0 18px;}
 .search-box input{border:none;background:transparent;outline:none;width:100%;font-size:15px;color:#6b4f3a;}
 .search-box input::placeholder{color:#b89f7a;}
 .top-right{display:flex;gap:24px;font-size:14px;color:#8b7355;}
 .left-sidebar{position:absolute;left:24px;top:96px;bottom:24px;width:130px;z-index:3;border:1px solid rgba(212,184,134,0.45);border-radius:12px;background:rgba(255,255,255,0.78);padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:18px;}
 .sidebar-avatar{width:56px;height:56px;border-radius:50%;border:1px solid #d4b886;background:rgba(255,255,255,0.8);display:flex;align-items:center;justify-content:center;font-size:22px;color:#8b6f47;}
 .sidebar-menu{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:8px;}
-.menu-item{width:100%;height:38px;border:1px solid transparent;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:0.2s;}
+.menu-item{width:100%;height:38px;border:1px solid transparent;border-radius:8px;display:flex;align-items:center;font-size:14px;cursor:pointer;transition:0.2s;}
 .menu-item:hover{border-color:#d4b886;background:rgba(212,184,134,0.12);}
 .main-content{position:absolute;left:176px;right:200px;top:96px;bottom:24px;z-index:3;border:1px solid rgba(212,184,134,0.45);border-radius:12px;background:rgba(255,255,255,0.76);padding:24px;overflow-y:auto;}
 .back-btn{margin-bottom:16px;}
@@ -46,11 +54,10 @@ background:linear-gradient(135deg,#fbf6e9 0%,#f5efe3 45%,#ebe3d5 100%);}
 .notice-box h4{margin-bottom:10px;font-size:17px;color:#7a5a38;}
 .notice-item{padding:6px 0;font-size:14px;line-height:1.6;}
 .sub-place-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px;}
-.sub-card{border:1px solid rgba(212,184,134,0.35);border-radius:8px;padding:14px;text-align:center;cursor:pointer;transition:0.2s;}
+.sub-card{border:1px solid rgba(212,184,134,0.35);border-radius:8px;padding:14px;text-align:center;cursor:pointer;transition:0.2s;background:rgba(255,255,255,0.65);}
 .sub-card:hover{background:rgba(212,184,134,0.15);border-color:#d4b886;}
 .sub-card h4{margin-bottom:6px;}
 .sub-card p{font-size:13px;opacity:0.75;}
-/* 帖子展开样式（方案A核心） */
 .forum-list{display:flex;flex-direction:column;gap:12px;margin-top:20px;}
 .post-item{padding:14px 16px;border:1px solid rgba(212,184,134,0.35);border-radius:10px;background:rgba(255,255,255,0.65);cursor:pointer;transition:0.2s;}
 .post-item:hover{background:rgba(212,184,134,0.18);border-color:#d4b886;}
@@ -62,14 +69,48 @@ background:linear-gradient(135deg,#fbf6e9 0%,#f5efe3 45%,#ebe3d5 100%);}
 .place-grid-bar{display:grid;grid-template-columns:1fr;gap:12px;}
 .place-btn{width:100%;height:46px;border:1px solid #d4b886;border-radius:10px;background:rgba(255,255,255,0.72);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:0.2s;}
 .place-btn:hover{background:rgba(212,184,134,0.22);box-shadow:0 0 8px rgba(212,184,134,0.35);}
-.place-btn a{text-decoration:none;color:#6b4f3a;display:block;width:100%;height:100%;line-height:46px;text-align:center;}
 .main-content::-webkit-scrollbar,.right-place-bar::-webkit-scrollbar{width:6px;}
 .main-content::-webkit-scrollbar-thumb,.right-place-bar::-webkit-scrollbar-thumb{background:rgba(212,184,134,0.45);border-radius:3px;}
+
+/* ==========终极全局去黄核心代码（全覆盖所有元素，彻底屏蔽Chrome自动填充黄色）========== */
+/* 1. 通配所有元素拦截autofill样式，任意状态全部覆盖 */
+*:-webkit-autofill,
+*:-webkit-autofill:hover,
+*:-webkit-autofill:focus,
+*:-webkit-autofill:active,
+*:-webkit-autofill:focus-visible{
+    -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+    box-shadow: 0 0 0px 1000px #ffffff inset !important;
+    -webkit-text-fill-color: #6b4f3a !important;
+    caret-color: #6b4f3a !important;
+    background-color: transparent !important;
+    transition: background-color 0s ease-in-out 0s !important;
+}
+/* 2. 强制所有容器固定自身半透白色底色，优先级最高，覆盖浏览器篡改背景 */
+.top-bar, .left-sidebar, .main-content, .right-place-bar,
+.search-box, .notice-box, .post-item, .sub-card, .place-btn, .menu-item, .avatar-circle, .sidebar-avatar{
+    background-color: inherit !important;
+    background: inherit !important;
+}
+/* 3. 彻底关闭浏览器表单自动填充背景渲染 */
+input{
+    background-clip: content-box !important;
+}
+/* 清除链接默认蓝色下划线 */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:link, a:visited, a:active, a:hover {
+  color: inherit;
+  text-decoration: none;
+}
 </style>
 </head>
 <body>
 <div class="bg-ink"></div>
 <div class="cloud-texture"></div>
+<!--顶部导航 -->
 <div class="top-bar">
     <div class="top-left">
         <div class="avatar-circle">凡</div>
@@ -85,6 +126,7 @@ background:linear-gradient(135deg,#fbf6e9 0%,#f5efe3 45%,#ebe3d5 100%);}
         <span>当前地界：人间·芥子客栈</span>
     </div>
 </div>
+<!--左侧侧边栏 -->
 <div class="left-sidebar">
     <div class="sidebar-avatar">凡</div>
     <div class="sidebar-menu">
@@ -95,10 +137,11 @@ background:linear-gradient(135deg,#fbf6e9 0%,#f5efe3 45%,#ebe3d5 100%);}
         <div class="menu-item">个人</div>
     </div>
 </div>
+<!--中间主内容 -->
 <div class="main-content">
     <div class="back-btn"><a href="index.html">← 返回人间首页</a></div>
     <div class="main-title">🏨 芥子客栈</div>
-    <div class="sub-desc">修仙者下榻处 · 安分守己，入内请自重</div>
+    <div class="sub-desc">修仙者下榻处 · 可容大千</div>
     <!-- 公告栏 -->
     <div class="notice-box">
         <h4>📜 客栈公告</h4>
@@ -107,17 +150,17 @@ background:linear-gradient(135deg,#fbf6e9 0%,#f5efe3 45%,#ebe3d5 100%);}
         <div class="notice-item">3. 深夜子时开启志怪闲谈小厅，仅修士可入</div>
     </div>
     <!-- 子地点卡片 -->
-    <h4 style="text-align:center;margin-bottom:10px;">客栈分区</h4>
+    <h4 style="text-align:center;margin:20px 0 10px;">客栈分区</h4>
     <div class="sub-place-grid">
-        <div class="sub-card">
+        <div class="sub-card" onclick="location.href='kezhan.html'">
             <h4>前厅登记台</h4>
             <p>入住、发布悬赏</p>
         </div>
-        <div class="sub-card">
+        <div class="sub-card" onclick="location.href='kezhan.html'">
             <h4>凡人客房区</h4>
             <p>凡间旅人住宿</p>
         </div>
-        <div class="sub-card">
+        <div class="sub-card" onclick="location.href='kezhan.html'">
             <h4>修士内院</h4>
             <p>聚灵修士客房</p>
         </div>
@@ -128,8 +171,7 @@ background:linear-gradient(135deg,#fbf6e9 0%,#f5efe3 45%,#ebe3d5 100%);}
 <details class="post-item">
   <summary>住店登记・可容大千｜客栈管事 · 5天前</summary>
   <div class="post-full">
-    <p>凡人与修士分区入住，不得擅自踏入他人卧房。</p>
-    <p>内院客房布设聚灵阵，专供修行之人歇息调养。</p>
+    <p>凡人修士分区入住，内院客房布设聚灵阵，专供修行之人歇息调养。</p>
     <p>若有擅自越界闯入者，客栈将直接驱离，房资不予退还。</p>
   </div>
 </details>
@@ -152,6 +194,7 @@ background:linear-gradient(135deg,#fbf6e9 0%,#f5efe3 45%,#ebe3d5 100%);}
 </details>
     </div>
 </div>
+<!--右侧直达栏 -->
 <div class="right-place-bar">
     <div class="place-title">直达地点</div>
     <div class="place-grid-bar">

@@ -5,70 +5,113 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>浮生茶馆 · 人间版块</title>
 <style>
+/* 三段完整自适应布局 1200/768/480三屏幕适配 */
+@media (max-width:1200px){
+    .main-content{right:160px;}
+    .sub-place-grid{grid-template-columns:repeat(2,1fr);}
+}
 @media (max-width:768px){
     .left-sidebar{width:100px;left:12px;}
-    .main-content{left:124px;right:140px;}
+    .main-content{left:124px;right:130px;}
     .right-place-bar{width:130px;right:12px;}
     .sub-place-grid{grid-template-columns:repeat(2,1fr);}
     .top-center .search-box{width:220px;}
 }
 @media (max-width:480px){
-    .left-sidebar{position:relative;width:100%;top:0;left:0;height:auto;margin-bottom:12px;}
+    .left-sidebar{position:relative;width:100%;left:0;top:auto;height:auto;margin-bottom:12px;}
     .right-place-bar{position:relative;width:100%;right:0;height:auto;margin-top:12px;}
-    .main-content{position:relative;left:0;right:0;top:0;bottom:auto;}
+    .main-content{position:relative;left:0;right:0;top:auto;bottom:auto;padding:16px;}
     body{overflow:auto;height:auto;}
+    .top-bar{flex-wrap:wrap;gap:10px;padding:12px;}
+    .top-center{order:3;width:100%;margin-top:8px;}
+    .search-box{width:100% !important;}
 }
 *{margin:0;padding:0;box-sizing:border-box;font-family:"楷体",KaiTi,STKaiti,SimSun,serif;}
 body{width:100vw;height:100vh;overflow:hidden;color:#6b4f3a;position:relative;
 background:linear-gradient(135deg,#fbf6e9 0%,#f5efe3 45%,#ebe3d5 100%);}
 .bg-ink{position:absolute;inset:0;background:url(https://p3-flow-image-sign.byteimg.com/tos-cn-i-a9rns2rl98/80120030809e4018900d4d2d300d3311~tplv-a9rns2rl98-image.image) center/cover;opacity:0.5;z-index:0;pointer-events:none;}
 .cloud-texture{position:absolute;inset:0;background:url(https://p3-flow-image-sign.byteimg.com/tos-cn-i-a9rns2rl98/20240716151911_91f5c609f1a04f63a7c9f40c6d91822c~tplv-a9rns2rl98-image.image) repeat-x bottom;background-size:1200px 180px;opacity:0.3;pointer-events:none;z-index:1;}
-.top-bar{position:relative;z-index:3;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid rgba(212,184,134,0.35);background:rgba(251,246,233,0.88);}
+.top-bar{position:relative;z-index:3;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid rgba(212,184,0.35);background:rgba(251,246,233,0.88);}
 .top-left{display:flex;align-items:center;gap:12px;}
-.avatar-circle{width:48px;height:48px;border-radius:50%;border:1px solid #d4b886;background:rgba(255,255,255,0.6);display:flex;align-items:center;justify-content:center;font-size:20px;color:#8b6f47;}
+.avatar-circle{width:48px;height:48px;border-radius:50%;border:1px solid #d4b886;background:rgba(255,255,0.6);display:flex;align-items:center;justify-content:center;font-size:20px;color:#8b6f47;}
 .user-info .name{font-size:18px;font-weight:bold;color:#5c4b3e;}
 .user-info .meta{font-size:13px;color:#8b7355;}
 .top-center .search-box{width:460px;height:42px;border:1px solid #d4b886;border-radius:21px;background:rgba(255,255,0.72);display:flex;align-items:center;padding:0 18px;}
 .search-box input{border:none;background:transparent;outline:none;width:100%;font-size:15px;color:#6b4f3a;}
 .search-box input::placeholder{color:#b89f7a;}
 .top-right{display:flex;gap:24px;font-size:14px;color:#8b7355;}
-.left-sidebar{position:absolute;left:24px;top:96px;bottom:24px;width:130px;z-index:3;border:1px solid rgba(212,184,134,0.45);border-radius:12px;background:rgba(255,255,255,0.78);padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:18px;}
-.sidebar-avatar{width:56px;height:56px;border-radius:50%;border:1px solid #d4b886;background:rgba(255,255,255,0.8);display:flex;align-items:center;justify-content:center;font-size:22px;color:#8b6f47;}
+.left-sidebar{position:absolute;left:24px;top:96px;bottom:24px;width:130px;z-index:3;border:1px solid rgba(212,184,0.45);border-radius:12px;background:rgba(255,255,255,0.78);padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:18px;}
+.sidebar-avatar{width:56px;height:56px;border-radius:50%;border:1px solid #d4b886;background:rgba(255,255,0.8);display:flex;align-items:center;justify-content:center;font-size:22px;color:#8b6f47;}
 .sidebar-menu{width:100%;display:flex;flex-direction:column;gap:10px;margin-top:8px;}
-.menu-item{width:100%;height:38px;border:1px solid transparent;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:0.2s;}
-.menu-item:hover{border-color:#d4b886;background:rgba(212,184,134,0.12);}
-.main-content{position:absolute;left:176px;right:200px;top:96px;bottom:24px;z-index:3;border:1px solid rgba(212,184,134,0.45);border-radius:12px;background:rgba(255,255,255,0.76);padding:24px;overflow-y:auto;}
+.menu-item{width:100%;height:38px;border:1px solid transparent;border-radius:8px;display:flex;align-items:center;font-size:14px;cursor:pointer;transition:0.2s;}
+.menu-item:hover{border-color:#d4b886;background:rgba(212,184,0.12);}
+.main-content{position:absolute;left:176px;right:200px;top:96px;bottom:24px;z-index:3;border:1px solid rgba(212,184,0.45);border-radius:12px;background:rgba(255,255,255,0.76);padding:24px;overflow-y:auto;}
 .back-btn{margin-bottom:16px;}
 .back-btn a{text-decoration:none;color:#6b4f3a;border:1px solid #d4b886;padding:6px 12px;border-radius:6px;}
 .main-title{text-align:center;font-size:22px;margin-bottom:10px;color:#5c4b3e;letter-spacing:1px;}
 .sub-desc{text-align:center;margin-bottom:20px;font-size:14px;opacity:0.8;}
-.notice-box{border:1px dashed #b89f7a;border-radius:8px;padding:16px;margin-bottom:24px;background:rgba(250,245,235,0.6);}
+.notice-box{border:1px dashed #b89f7a;border-radius:8px;padding:16px;margin-bottom:24px;background:rgba(250,245,0.6);}
 .notice-box h4{margin-bottom:10px;font-size:17px;color:#7a5a38;}
 .notice-item{padding:6px 0;font-size:14px;line-height:1.6;}
 .sub-place-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px;}
-.sub-card{border:1px solid rgba(212,184,134,0.35);border-radius:8px;padding:14px;text-align:center;cursor:pointer;transition:0.2s;}
-.sub-card:hover{background:rgba(212,184,134,0.15);border-color:#d4b886;}
+.sub-card{border:1px solid rgba(212,184,0.35);border-radius:8px;padding:14px;text-align:center;cursor:pointer;transition:0.2s;background:rgba(255,255,255,0.65);}
+.sub-card:hover{background:rgba(212,184,0.15);border-color:#d4b886;}
 .sub-card h4{margin-bottom:6px;}
 .sub-card p{font-size:13px;opacity:0.75;}
 .forum-list{display:flex;flex-direction:column;gap:12px;margin-top:20px;}
-.post-item{padding:14px 16px;border:1px solid rgba(212,184,134,0.35);border-radius:10px;background:rgba(255,255,255,0.65);cursor:pointer;transition:0.2s;}
-.post-item:hover{background:rgba(212,184,134,0.18);border-color:#d4b886;}
-.post-full{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(212,184,134,0.5);line-height:1.7;font-size:14px;}
+.post-item{padding:14px 16px;border:1px solid rgba(212,184,0.35);border-radius:10px;background:rgba(255,255,0.65);cursor:pointer;transition:0.2s;}
+.post-item:hover{background:rgba(212,184,0.18);border-color:#d4b886;}
+.post-full{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(212,184,0.5);line-height:1.7;font-size:14px;}
 .post-item summary{list-style:none;}
 .post-item summary::-webkit-details-marker{display:none;}
-.right-place-bar{position:absolute;right:24px;top:96px;width:160px;bottom:24px;z-index:3;border:1px solid rgba(212,184,134,0.45);border-radius:12px;background:rgba(255,255,255,0.78);padding:18px 14px;overflow-y:auto;}
+.right-place-bar{position:absolute;right:24px;top:96px;width:160px;bottom:24px;z-index:3;border:1px solid rgba(212,184,0.45);border-radius:12px;background:rgba(255,255,255,0.78);padding:18px 14px;overflow-y:auto;}
 .place-title{text-align:center;font-size:18px;margin-bottom:16px;color:#5c4b3e;}
 .place-grid-bar{display:grid;grid-template-columns:1fr;gap:12px;}
-.place-btn{width:100%;height:46px;border:1px solid #d4b886;border-radius:10px;background:rgba(255,255,255,0.72);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:0.2s;}
-.place-btn:hover{background:rgba(212,184,134,0.22);box-shadow:0 0 8px rgba(212,184,134,0.35);}
-.place-btn a{text-decoration:none;color:#6b4f3a;display:block;width:100%;height:100%;line-height:46px;text-align:center;}
+.place-btn{width:100%;height:46px;border:1px solid #d4b886;border-radius:10px;background:rgba(255,255,0.72);display:flex;align-items:center;font-size:14px;cursor:pointer;transition:0.2s;}
+.place-btn:hover{background:rgba(212,184,0.22);box-shadow:0 0 8px rgba(212,184,0.35);}
 .main-content::-webkit-scrollbar,.right-place-bar::-webkit-scrollbar{width:6px;}
-.main-content::-webkit-scrollbar-thumb,.right-place-bar::-webkit-scrollbar-thumb{background:rgba(212,184,134,0.45);border-radius:3px;}
+.main-content::-webkit-scrollbar-thumb,.right-place-bar::-webkit-scrollbar-thumb{background:rgba(212,184,0.45);border-radius:3px;}
+
+/* ==========全局通配终极去黄，全覆盖所有元素、禁止边框变黄========== */
+*:-webkit-autofill,
+*:-webkit-autofill:hover,
+*:-webkit-autofill:focus,
+*:-webkit-autofill:active,
+*:-webkit-autofill:focus-visible{
+    -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+    box-shadow: 0 0 0px 1000px #ffffff inset !important;
+    -webkit-text-fill-color: #6b4f3a !important;
+    caret-color: #6b4f3a !important;
+    background-color: transparent !important;
+    border-color: #d4b886 !important; /*强制边框不变黄，锁定原有茶色边框 */
+    transition: background-color 0s ease-in-out 0s !important;
+}
+/* 强制所有容器底色锁定原有半透白，浏览器无法篡改 */
+.top-bar, .left-sidebar, .main-content, .right-place-bar,
+.search-box, .notice-box, .post-item, .sub-card, .place-btn, .menu-item, .avatar-circle, .sidebar-avatar{
+    background-color: inherit !important;
+    background: inherit !important;
+    border-color: inherit !important; /*固定边框原色，杜绝变黄 */
+}
+/* 输入框底色保护 */
+input{
+    background-clip: content-box !important;
+}
+/* 清除链接默认蓝色下划线 */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:link, a:visited, a:active, a:hover {
+  color: inherit;
+  text-decoration: none;
+}
 </style>
 </head>
 <body>
 <div class="bg-ink"></div>
 <div class="cloud-texture"></div>
+<!--顶部导航 -->
 <div class="top-bar">
     <div class="top-left">
         <div class="avatar-circle">凡</div>
@@ -78,12 +121,13 @@ background:linear-gradient(135deg,#fbf6e9 0%,#f5efe3 45%,#ebe3d5 100%);}
         </div>
     </div>
     <div class="top-center">
-        <div class="search-box"><input placeholder="搜索仙友、帖子、地点"></div>
+        <div class="search-box"><input placeholder="搜索仙友、秘闻、修行故事"></div>
     </div>
     <div class="top-right">
         <span>当前地界：人间·浮生茶馆</span>
     </div>
 </div>
+<!--左侧侧边栏 -->
 <div class="left-sidebar">
     <div class="sidebar-avatar">凡</div>
     <div class="sidebar-menu">
@@ -94,58 +138,58 @@ background:linear-gradient(135deg,#fbf6e9 0%,#f5efe3 45%,#ebe3d5 100%);}
         <div class="menu-item">个人</div>
     </div>
 </div>
+<!--中间主内容 -->
 <div class="main-content">
     <div class="back-btn"><a href="index.html">← 返回人间首页</a></div>
     <div class="main-title">🍵 浮生茶馆</div>
-    <div class="sub-desc">江湖八卦之地 · 一壶茶，换一个故事</div>
+    <div class="sub-desc">一壶清茶换江湖秘闻，修士旅人闲谈之地</div>
+    <!-- 公告栏 -->
     <div class="notice-box">
-        <h4>📜 茶馆公告</h4>
-        <div class="notice-item">1. 茶钱可换三界秘闻、上古传说故事</div>
-        <div class="notice-item">2. 每日午时更新新鲜三界八卦帖子</div>
-        <div class="notice-item">3. 禁止宗门私斗、魔修恶意挑衅</div>
+        <h4>茶馆规矩</h4>
+        <div class="notice-item">1. 不可当众争斗，有恩怨前往仙魔大会堂武斗台</div>
+        <div class="notice-item">2. 凡有稀奇见闻、秘境线索，可发帖换取清茶</div>
+        <div class="notice-item">3. 禁止编造谣言挑拨仙魔两界关系</div>
     </div>
-    <h4 style="text-align:center;margin-bottom:10px;">茶馆分区</h4>
+    <h4 style="text-align:center;margin:20px 0 10px">茶馆区域</h4>
     <div class="sub-place-grid">
-        <div class="sub-card">
-            <h4>说书高台</h4>
-            <p>固定时段讲上古轶事</p>
+        <div class="sub-card" onclick="location.href='chaguan.html'">
+            <h4>大堂茶座</h4>
+            <p>旅人闲谈，交换消息</p>
         </div>
-        <div class="sub-card">
-            <h4>散客茶座</h4>
-            <p>自由闲聊吃瓜</p>
+        <div class="sub-card" onclick="location.href='chaguan.html'">
+            <h4>雅间厢房</h4>
+            <p>修士密谈私密往事</p>
         </div>
-        <div class="sub-card">
-            <h4>雅间包厢</h4>
-            <p>修士私密交谈</p>
+        <div class="sub-card" onclick="location.href='chaguan.html'">
+            <h4>后院茶田</h4>
+            <p>静修品茶，静心悟道</p>
         </div>
     </div>
-    <h4 style="text-align:center;margin:20px 0 10px;">茶馆交流帖子（点击标题展开正文）</h4>
+    <h4 style="text-align:center;margin:20px 0 10px;">茶客闲谈帖子</h4>
     <div class="forum-list">
 <details class="post-item">
-  <summary>今日瓜・仙门长老私会魔修传闻｜说书人 · 2小时前</summary>
+  <summary>西荒秘境见闻｜行商修士 · 三日之前</summary>
   <div class="post-full">
-    <p>近日有旅人目睹昆仑长老与一名黑衣魔修在边境密林会面。</p>
-    <p>二人交谈许久，不知是私下交易还是商议停战。</p>
-    <p>消息真假未知，诸位仅作闲谈，勿随意传谣。</p>
+    西荒深处藏有上古修士洞府，外围遍布迷阵，寻常修士难以靠近。
+    偶有修士误入，只捡到残缺丹方，内里凶险难测，若无金丹修为切勿独行。
   </div>
 </details>
 <details class="post-item">
-  <summary>茶钱换故事：凡人百年修行路｜老茶客 · 2天前</summary>
+  <summary>魔族少年误入人间纪事｜匿名茶客 · 昨日</summary>
   <div class="post-full">
-    <p>我本凡间农户，偶然拾得残篇功法，苦修百年方才引气。</p>
-    <p>无宗门庇护，资源稀少，一路数次险死还生。</p>
-    <p>世间修士不必皆出身名门，恒心方为大道根本。</p>
+    偶遇一名年幼魔修脱离边界瘴林，不懂修行规矩，被镇上凡人收留。
+    无恶意心魔，只是不懂仙魔隔阂，引人唏嘘。
   </div>
 </details>
 <details class="post-item">
-  <summary>上古秘境失传功法闲谈｜匿名茶客 · 6小时前</summary>
+  <summary>千年老茶功效分享｜茶馆掌柜 · 今日清晨</summary>
   <div class="post-full">
-    <p>千年前上古大战多处秘境崩塌，无数顶级功法遗失。</p>
-    <p>传闻洞天福地深处还留存残破传承，只是机缘难寻。</p>
+    后山自产云雾老茶，可平复心绪，压制微弱心魔，凡人亦可饮用安神。
+    长期饮用有助稳定心境，减少走火入魔概率。
   </div>
-</details>
     </div>
 </div>
+<!--右侧直达栏 -->
 <div class="right-place-bar">
     <div class="place-title">直达地点</div>
     <div class="place-grid-bar">

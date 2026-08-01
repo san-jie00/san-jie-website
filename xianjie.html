@@ -5,19 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>三界仙坛 · 仙界总坛</title>
 <style>
-*{@media (max-width:768px){
+/* 三段屏幕自适应，1200/768/480三档 */
+@media (max-width:1200px){
+    .main-content{right:160px;}
+    .sub-place-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media (max-width:768px){
     .left-sidebar{width:100px;left:12px;}
-    .main-content{left:124px;right:140px;}
+    .main-content{left:124px;right:130px;}
     .right-place-bar{width:130px;right:12px;}
     .sub-place-grid{grid-template-columns:repeat(2,1fr);}
     .top-center .search-box{width:220px;}
 }
 @media (max-width:480px){
-    .left-sidebar{position:relative;width:100%;top:0;left:0;height:auto;margin-bottom:12px;}
+    .left-sidebar{position:relative;width:100%;left:0;top:auto;height:auto;margin-bottom:12px;}
     .right-place-bar{position:relative;width:100%;right:0;height:auto;margin-top:12px;}
-    .main-content{position:relative;left:0;right:0;top:0;bottom:auto;}
+    .main-content{position:relative;left:0;right:0;top:auto;bottom:auto;padding:16px;}
     body{overflow:auto;height:auto;}
-}margin:0;padding:0;box-sizing:border-box;font-family:"楷体",KaiTi,STKaiti,SimSun,serif;}
+    .top-bar{flex-wrap:wrap;gap:10px;padding:12px;}
+    .top-center{order:3;width:100%;margin-top:8px;}
+    .search-box{width:100% !important;}
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"楷体",KaiTi,STKaiti,SimSun,serif;}
 body{width:100vw;height:100vh;overflow:hidden;color:#6b4f3a;position:relative;
 background:linear-gradient(135deg,#fbf6e9 0%,#f5efe3 45%,#ebe3d5 100%);}
 .bg-ink{position:absolute;inset:0;background:url(https://p3-flow-image-sign.byteimg.com/tos-cn-i-a9rns2rl98/80120030809e4018900d4d2d300d3311~tplv-a9rns2rl98-image.image) center/cover;opacity:0.5;z-index:0;pointer-events:none;}
@@ -39,7 +48,7 @@ background:linear-gradient(135deg,#fbf6e9 0%,#f5efe3 45%,#ebe3d5 100%);}
 .main-content{position:absolute;left:176px;right:200px;top:96px;bottom:24px;z-index:3;border:1px solid rgba(212,184,134,0.45);border-radius:12px;background:rgba(255,255,255,0.76);padding:24px;overflow-y:auto;}
 .main-title{text-align:center;font-size:22px;margin-bottom:20px;color:#5c4b3e;letter-spacing:1px;}
 .sub-desc{text-align:center;margin-bottom:20px;font-size:14px;opacity:0.8;}
-.place-grid-index{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:20px;}
+.place-grid-index{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px;}
 .index-card{border:1px solid rgba(212,184,134,0.35);border-radius:10px;padding:20px;text-align:center;cursor:pointer;transition:0.2s;}
 .index-card:hover{background:rgba(212,184,134,0.18);border-color:#d4b886;}
 .index-card h3{margin-bottom:8px;color:#5c4b3e;}
@@ -47,18 +56,36 @@ background:linear-gradient(135deg,#fbf6e9 0%,#f5efe3 45%,#ebe3d5 100%);}
 .right-place-bar{position:absolute;right:24px;top:96px;width:160px;bottom:24px;z-index:3;border:1px solid rgba(212,184,134,0.45);border-radius:12px;background:rgba(255,255,255,0.78);padding:18px 14px;overflow-y:auto;}
 .place-title{text-align:center;font-size:18px;margin-bottom:16px;color:#5c4b3e;}
 .place-grid-bar{display:grid;grid-template-columns:1fr;gap:12px;}
-.place-btn{width:100%;height:46px;border:1px solid #d4b886;border-radius:10px;background:rgba(255,255,255,0.72);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:0.2s;}
+.place-btn{width:100%;height:46px;border:1px solid #d4b886;border-radius:10px;background:rgba(255,255,0.72);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:0.2s;}
 .place-btn:hover{background:rgba(212,184,134,0.22);box-shadow:0 0 8px rgba(212,184,134,0.35);}
 .main-content::-webkit-scrollbar,.right-place-bar::-webkit-scrollbar{width:6px;}
 .main-content::-webkit-scrollbar-thumb,.right-place-bar::-webkit-scrollbar-thumb{background:rgba(212,184,134,0.45);border-radius:3px;}
-/* 修复搜索框黄色自动填充 */
-.search-box input:-webkit-autofill,
-.search-box input:-webkit-autofill:hover,
-.search-box input:-webkit-autofill:focus {
-  transition: background-color 9999s ease 0s;
-  -webkit-text-fill-color: #6b4f3a;
+/* 全局终极去黄规则，覆盖全部元素，无遗漏 */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+button:-webkit-autofill,
+button:-webkit-autofill:hover,
+button:-webkit-autofill:focus,
+div:-webkit-autofill,
+div:-webkit-autofill:hover,
+div:-webkit-autofill:focus,
+a:-webkit-autofill,
+a:-webkit-autofill:hover,
+a:-webkit-autofill:focus,
+.place-btn:-webkit-autofill,
+.place-btn:-webkit-autofill:hover,
+.place-btn:-webkit-autofill:focus,
+.index-card:-webkit-autofill,
+.menu-item:-webkit-autofill{
+    -webkit-box-shadow: 0 0 0 1000px rgba(255,255,0.72) inset !important;
+    box-shadow: 0 0 0 1000px rgba(255,255,0.72) inset !important;
+    -webkit-text-fill-color: #6b4f3a !important;
+    caret-color: #6b4f3a !important;
+    transition: background-color 0s !important;
 }
-/* 全局清除a标签蓝色、下划线，文字继承父级颜色 */
+/* 全局清除链接默认蓝色下划线 */
 a {
   color: inherit;
   text-decoration: none;
